@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campos de San José - App Condominio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Reset y configuración base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%);
+            height: 100vh;
+            color: #333;
+            line-height: 1.4;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 375px;
+            margin: 0 auto;
+            background: white;
+            height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Azul Institucional */
+        .profile-header {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            color: white;
+            padding: 10px 20px 30px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 50px 0 10px 0;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .user-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .vip-badge {
+            background: #1565c0;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 20px;
+        }
+
+        .notification-bell {
+            position: relative;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 8px;
+            height: 8px;
+            background: #ff4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            padding: 20px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Membership Status */
+        .membership-status {
+            position: relative;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .membership-status h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .leaf-pattern {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 100px;
+            background: url("data:image/svg+xml,%3Csvg width='200' height='100' viewBox='0 0 200 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 20C30 20 20 35 25 50C20 65 35 80 50 70C65 80 80 65 75 50C80 35 70 20 50 20Z' fill='rgba(255,255,255,0.1)'/%3E%3Cpath d='M150 30C140 30 135 40 137 50C135 60 140 70 150 65C160 70 165 60 163 50C165 40 160 30 150 30Z' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            z-index: 1;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            padding: 20px;
+            margin-top: -10px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            z-index: 3;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        /* My Order Section */
+        .my-order {
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .view-all {
+            color: #2d5a2d;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .order-icons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .order-icon {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 5px;
+            border-radius: 12px;
+            transition: background-color 0.2s;
+            position: relative;
+        }
+
+        .order-icon:hover {
+            background: #f8f9fa;
+        }
+
+        .order-icon i {
+            font-size: 20px;
+            color: #2d5a2d;
+        }
+
+        .order-icon span {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background: #ff6b35;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* My Service Section */
+        .my-service h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 10px;
+            border-radius: 12px;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .service-item:hover {
+            background: #f8f9fa;
+        }
+
+        .service-item i {
+            font-size: 24px;
+            color: #2d5a2d;
+        }
+
+        .service-item span {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Módulos Principales */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .module-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .module-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.15);
+            border-color: #1976d2;
+        }
+
+        .module-item i {
+            font-size: 28px;
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .module-item span {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .module-item small {
+            font-size: 11px;
+            color: #666;
+        }
+
+        /* Sistema de Chats */
+        .chat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .chat-item:hover {
+            background: #f8f9fa;
+            border-color: #1976d2;
+        }
+
+        .chat-item i {
+            font-size: 24px;
+            color: #1976d2;
+            width: 40px;
+            text-align: center;
+        }
+
+        .chat-info {
+            flex: 1;
+        }
+
+        .chat-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .chat-info p {
+            margin: 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .chat-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .chat-status.online {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .chat-status.offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Menú Desplegable */
+        .menu-container {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            padding: 10px;
+            min-width: 250px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 9999;
+            display: none;
+            border: 1px solid #e0e0e0;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+
+        .dropdown-menu::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #333;
+            text-decoration: none;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .menu-item:hover {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .menu-item:focus {
+            outline: none;
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        /* Eliminar foco azul de todos los elementos */
+        *:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        *:focus-visible {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        *:active {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        button:focus,
+        input:focus,
+        select:focus,
+        textarea:focus,
+        i:focus,
+        div:focus {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Eliminar foco específico para elementos del menú */
+        .menu-item:active,
+        .menu-item:focus,
+        .menu-item:focus-visible {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        .menu-item i {
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .menu-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .profile-header {
+                padding: 0 15px 25px;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+            
+            .stats-section {
+                margin: 25px 0;
+            }
+            
+            .stat-number {
+                font-size: 24px;
+            }
+            
+            .order-icons {
+                gap: 5px;
+            }
+            
+            .service-grid {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .profile-header {
+                padding: 0 10px 20px;
+            }
+            
+            .main-content {
+                padding: 10px;
+            }
+            
+            .user-name {
+                font-size: 20px;
+            }
+            
+            .stat-number {
+                font-size: 20px;
+            }
+            
+            .order-icon {
+                padding: 10px 2px;
+            }
+            
+            .service-item {
+                padding: 15px 5px;
+            }
+        }
+
+        /* Animaciones suaves */
+        .profile-header {
+            animation: slideInFromTop 0.6s ease-out;
+        }
+
+        .main-content {
+            animation: slideInFromBottom 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFromBottom {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Hover effects */
+        .order-icon,
+        .service-item {
+            transition: all 0.2s ease;
+        }
+
+        .order-icon:hover,
+        .service-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Overlay Styles */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .overlay-content {
+            background: white;
+            border-radius: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .overlay-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            background: #1976d2;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .overlay-header h2 {
+            margin: 0;
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .overlay-body {
+            padding: 20px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .service-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .info-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .info-card .amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d5a2d;
+            margin: 0 0 5px 0;
+        }
+
+        .info-card .period,
+        .info-card .due-date {
+            font-size: 12px;
+            color: #888;
+            margin: 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #1976d2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1565c0;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+            transform: translateY(-1px);
+        }
+
+        /* Payment Overlay Styles */
+        .payment-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .payment-card h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .service-item-payment {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .service-item-payment.total {
+            border-top: 2px solid #1976d2;
+            border-bottom: none;
+            font-weight: 700;
+            color: #1976d2;
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+
+        /* Facturas Overlay Styles */
+        .facturas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .factura-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .factura-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .factura-info p {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .factura-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .factura-status.paid {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .factura-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Reservas Overlay Styles */
+        .spaces-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .space-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .space-item i {
+            font-size: 32px;
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .space-item h4 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .space-item p {
+            margin: 0 0 10px 0;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-small:hover {
+            background: #1565c0;
+        }
+
+        /* Estilos para Pagos */
+        .payment-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .payment-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .payment-summary h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .payment-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .payment-item.total {
+            border-top: 2px solid #1976d2;
+            border-bottom: none;
+            font-weight: 700;
+            color: #1976d2;
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+
+        .payment-detail-text {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .payment-detail-text h4 {
+            margin: 0 0 10px 0;
+            color: #1976d2;
+            font-size: 14px;
+        }
+
+        .payment-detail-text p {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .payment-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Estilos para Lecturas de Agua */
+        .water-readings {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .current-reading h3,
+        .water-history h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .reading-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .reading-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .reading-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1976d2;
+        }
+
+        .history-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .water-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Estilos para Encuestas */
+        .surveys-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .survey-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .survey-info h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .survey-info p {
+            margin: 0 0 5px 0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .survey-info small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #1976d2;
+            transition: width 0.3s ease;
+        }
+
+        /* Estilos para Marbetes */
+        .marbetes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .marbete-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .marbete-info h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .marbete-info p {
+            margin: 0 0 5px 0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .status.active {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .status.expired {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .marbete-rules {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .marbete-rules h3 {
+            margin: 0 0 10px 0;
+            color: #1976d2;
+            font-size: 14px;
+        }
+
+        .marbete-rules ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .marbete-rules li {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        /* Estilos para QR Visitas */
+        .qr-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .qr-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .qr-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .qr-info h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .qr-info p {
+            margin: 0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .qr-status.used {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .qr-status.pending {
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Estilos para Peticiones */
+        .petitions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .petition-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .petition-info h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .petition-info p {
+            margin: 0 0 5px 0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .petition-info small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .petition-status.processing {
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .petition-status.resolved {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Estilos para Reservas */
+        .reservations-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .area-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .area-info h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .area-info p {
+            margin: 0 0 5px 0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .area-info small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .reservation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .reservation-info h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .reservation-info p {
+            margin: 0 0 5px 0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .reservation-info small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .reservation-status.confirmed {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Estilos para Notificaciones */
+        .notifications-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .notification-item.unread {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background: #1976d2;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .notification-content p {
+            margin: 0 0 5px 0;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .notification-content small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        /* Estilos para Anuncios */
+        .announcements-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .announcement-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .announcement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .announcement-header h3 {
+            margin: 0;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .announcement-date {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .announcement-content p {
+            margin: 0 0 15px 0;
+            color: #666;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* Estilos para Multas */
+        .fines-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .fine-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .fine-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .fine-header h3 {
+            margin: 0;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .fine-amount {
+            color: #dc3545;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .fine-details p {
+            margin: 0 0 10px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .fine-evidence {
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .evidence-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .fine-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Estilos para Chats */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 120px);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            position: relative;
+        }
+
+        .message.received {
+            background: #e3f2fd;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.sent {
+            background: #1976d2;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message p {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+        }
+
+        .message small {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background: white;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .chat-status-message {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+            text-align: center;
+        }
+
+        .chat-status-message i {
+            font-size: 48px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .chat-status-message h3 {
+            margin: 0 0 10px 0;
+            color: #666;
+        }
+
+        .chat-status-message p {
+            margin: 0;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .btn-small.disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive para overlays */
+        @media (max-width: 480px) {
+            .overlay-content {
+                width: 100%;
+                height: 100%;
+            }
+
+            .service-info {
+                grid-template-columns: 1fr;
+            }
+
+            .spaces-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .overlay-body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Verde con Perfil -->
+        <header class="profile-header">
+            
+            <!-- Profile Section -->
+            <div class="profile-section">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMzAiIGZpbGw9IiMzQzM4NDQiLz4KPGNpcmNsZSBjeD0iMzAiIGN5PSIyNCIgcj0iMTAiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggZD0iTTEwIDQ4QzEwIDQxLjM3MzMgMTUuMzczMyAzNiAyMiAzNkgzOEM0NC42MjY3IDM2IDUwIDQxLjM3MzMgNTAgNDhWNTBIMTBWNDhaIiBmaWxsPSIjRkZGRkZGIi8+Cjwvc3ZnPgo=" alt="Avatar" />
+                    </div>
+                    <div class="profile-details">
+                        <h1 class="user-name">Michael</h1>
+                        <div class="vip-badge">
+                            <span>Vp 5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="menu-container">
+                        <i class="fas fa-bars" onclick="toggleMenu()"></i>
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <div class="menu-item" onclick="openOverlay('pagos-overlay'); closeMenu();">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Pagos</span>
+                            </div>
+                            <div class="menu-item" onclick="openOverlay('agua-overlay'); closeMenu();">
+                                <i class="fas fa-tint"></i>
+                                <span>Lecturas de Agua</span>
+                            </div>
+                            <div class="menu-item" onclick="openOverlay('reservas-overlay'); closeMenu();">
+                                <i class="fas fa-tree"></i>
+                                <span>Reservas</span>
+                            </div>
+                            <div class="menu-item" onclick="openOverlay('encuestas-overlay'); closeMenu();">
+                                <i class="fas fa-poll"></i>
+                                <span>Encuestas</span>
+                            </div>
+                            <div class="menu-item" onclick="openOverlay('marbetes-overlay'); closeMenu();">
+                                <i class="fas fa-tags"></i>
+                                <span>Marbetes</span>
+                            </div>
+                            <div class="menu-item" onclick="openOverlay('qr-overlay'); closeMenu();">
+                                <i class="fas fa-qrcode"></i>
+                                <span>QR Visitas</span>
+                            </div>
+                            <div class="menu-item" onclick="openOverlay('peticiones-overlay'); closeMenu();">
+                                <i class="fas fa-envelope"></i>
+                                <span>Peticiones</span>
+                            </div>
+                            <div class="menu-item" onclick="openOverlay('notificaciones-overlay'); closeMenu();">
+                                <i class="fas fa-bell"></i>
+                                <span>Notificaciones</span>
+                            </div>
+                            <div class="menu-item" onclick="openOverlay('anuncios-overlay'); closeMenu();">
+                                <i class="fas fa-bullhorn"></i>
+                                <span>Anuncios</span>
+                            </div>
+                            <div class="menu-item" onclick="openOverlay('multas-overlay'); closeMenu();">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Multas</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-item">
+                    <span class="stat-number">Q290</span>
+                    <span class="stat-label">Cuota Mensual</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Casa 15</span>
+                    <span class="stat-label">Unidad</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Al Día</span>
+                    <span class="stat-label">Estado</span>
+                </div>
+            </div>
+            
+            <!-- Membership Status -->
+            <div class="membership-status">
+                <h2>Campos de San José</h2>
+                <div class="leaf-pattern"></div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Módulos Principales -->
+            <section class="main-modules">
+                <div class="section-header">
+                    <h3>Módulos Principales</h3>
+                </div>
+                
+                <div class="modules-grid">
+                    <div class="module-item" onclick="openOverlay('pagos-overlay')">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Pagos</span>
+                        <small>Estado de cuenta</small>
+                    </div>
+                    <div class="module-item" onclick="openOverlay('agua-overlay')">
+                        <i class="fas fa-tint"></i>
+                        <span>Lecturas</span>
+                        <small>Consumo de agua</small>
+                    </div>
+                    <div class="module-item" onclick="openOverlay('reservas-overlay')">
+                        <i class="fas fa-tree"></i>
+                        <span>Reservas</span>
+                        <small>Área verde</small>
+                    </div>
+                    <div class="module-item" onclick="openOverlay('encuestas-overlay')">
+                        <i class="fas fa-poll"></i>
+                        <span>Encuestas</span>
+                        <small>Votaciones</small>
+                    </div>
+                    <div class="module-item" onclick="openOverlay('marbetes-overlay')">
+                        <i class="fas fa-tags"></i>
+                        <span>Marbetes</span>
+                        <small>Control vehicular</small>
+                    </div>
+                    <div class="module-item" onclick="openOverlay('qr-overlay')">
+                        <i class="fas fa-qrcode"></i>
+                        <span>QR Visitas</span>
+                        <small>Control de acceso</small>
+                    </div>
+                    <div class="module-item" onclick="openOverlay('peticiones-overlay')">
+                        <i class="fas fa-envelope"></i>
+                        <span>Peticiones</span>
+                        <small>Solicitudes</small>
+                    </div>
+                    <div class="module-item" onclick="openOverlay('notificaciones-overlay')">
+                        <i class="fas fa-bell"></i>
+                        <span>Notificaciones</span>
+                        <small>Alertas</small>
+                    </div>
+                    <div class="module-item" onclick="openOverlay('anuncios-overlay')">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Anuncios</span>
+                        <small>Comunicados</small>
+                    </div>
+                    <div class="module-item" onclick="openOverlay('multas-overlay')">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Multas</span>
+                        <small>Sanciones</small>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sistema de Chats -->
+            <section class="chat-section">
+                <div class="section-header">
+                    <h3>Comunicación</h3>
+                </div>
+                
+                <div class="chat-options">
+                    <div class="chat-item" onclick="openOverlay('chat-guardia-overlay')">
+                        <i class="fas fa-shield-alt"></i>
+                        <div class="chat-info">
+                            <h4>Chat con Guardia</h4>
+                            <p>Control de ingreso y QR</p>
+                        </div>
+                        <div class="chat-status online">En línea</div>
+                    </div>
+                    
+                    <div class="chat-item" onclick="openOverlay('chat-admin-overlay')">
+                        <i class="fas fa-user-tie"></i>
+                        <div class="chat-info">
+                            <h4>Chat con Administración</h4>
+                            <p>Peticiones y reportes</p>
+                        </div>
+                        <div class="chat-status online">En línea</div>
+                    </div>
+                    
+                    <div class="chat-item" onclick="openOverlay('chat-grupal-overlay')">
+                        <i class="fas fa-users"></i>
+                        <div class="chat-info">
+                            <h4>Chat Grupal</h4>
+                            <p>Solo números de casa</p>
+                        </div>
+                        <div class="chat-status offline">Cerrado</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Overlays para cada apartado -->
+    
+    <!-- Overlay Pagos -->
+    <div id="pagos-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Pagos / Estado de Cuenta</h2>
+                <button class="close-btn" onclick="closeOverlay('pagos-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="payment-details">
+                    <div class="payment-summary">
+                        <h3>Resumen de Cuota Mensual</h3>
+                        <div class="payment-items">
+                            <div class="payment-item">
+                                <span>Cuota Base</span>
+                                <span>Q250.00</span>
+                            </div>
+                            <div class="payment-item">
+                                <span>Basura</span>
+                                <span>Q40.00</span>
+                            </div>
+                            <div class="payment-item">
+                                <span>Multa - No recoger marbete</span>
+                                <span>Q25.00</span>
+                            </div>
+                            <div class="payment-item total">
+                                <span>Total a Pagar</span>
+                                <span>Q315.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-detail-text">
+                        <h4>Detalle de la Cuota</h4>
+                        <p>Cuota mensual correspondiente a enero 2024. Incluye mantenimiento de áreas comunes, seguridad y servicios básicos.</p>
+                    </div>
+                    
+                    <div class="payment-actions">
+                        <button class="btn-primary">Pagar Ahora</button>
+                        <button class="btn-secondary">Descargar PDF</button>
+                        <button class="btn-secondary">Ver Historial</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Lecturas de Agua -->
+    <div id="agua-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Lecturas de Agua</h2>
+                <button class="close-btn" onclick="closeOverlay('agua-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="water-readings">
+                    <div class="current-reading">
+                        <h3>Lectura Actual</h3>
+                        <div class="reading-card">
+                            <div class="reading-info">
+                                <span class="reading-label">Lectura Actual</span>
+                                <span class="reading-value">1,245 m³</span>
+                            </div>
+                            <div class="reading-info">
+                                <span class="reading-label">Lectura Anterior</span>
+                                <span class="reading-value">1,220 m³</span>
+                            </div>
+                            <div class="reading-info">
+                                <span class="reading-label">Consumo del Mes</span>
+                                <span class="reading-value">25 m³</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="water-history">
+                        <h3>Historial de Consumo</h3>
+                        <div class="history-items">
+                            <div class="history-item">
+                                <span>Diciembre 2023</span>
+                                <span>22 m³</span>
+                            </div>
+                            <div class="history-item">
+                                <span>Noviembre 2023</span>
+                                <span>28 m³</span>
+                            </div>
+                            <div class="history-item">
+                                <span>Octubre 2023</span>
+                                <span>24 m³</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="water-actions">
+                        <button class="btn-primary">Reportar Lectura</button>
+                        <button class="btn-secondary">Ver Gráfico</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Encuestas -->
+    <div id="encuestas-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Encuestas</h2>
+                <button class="close-btn" onclick="closeOverlay('encuestas-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="surveys-container">
+                    <div class="active-surveys">
+                        <h3>Encuestas Activas</h3>
+                        <div class="survey-item">
+                            <div class="survey-info">
+                                <h4>Mejoras en el Parque</h4>
+                                <p>Votación sobre nuevas instalaciones</p>
+                                <small>Finaliza: 15/02/2024</small>
+                            </div>
+                            <button class="btn-primary">Votar</button>
+                        </div>
+                        
+                        <div class="survey-item">
+                            <div class="survey-info">
+                                <h4>Horarios de Limpieza</h4>
+                                <p>Cambio de horarios de mantenimiento</p>
+                                <small>Finaliza: 20/02/2024</small>
+                            </div>
+                            <button class="btn-primary">Votar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="survey-results">
+                        <h3>Resultados Anteriores</h3>
+                        <div class="result-item">
+                            <h4>Instalación de CCTV</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                            <p>Sí: 85% | No: 15%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Marbetes -->
+    <div id="marbetes-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Marbetes</h2>
+                <button class="close-btn" onclick="closeOverlay('marbetes-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="marbetes-container">
+                    <div class="current-marbetes">
+                        <h3>Marbetes Activos</h3>
+                        <div class="marbete-item">
+                            <div class="marbete-info">
+                                <h4>Vehículo Principal</h4>
+                                <p>ABC-1234 | Toyota Corolla</p>
+                                <span class="status active">Activo</span>
+                            </div>
+                            <button class="btn-secondary">Renovar</button>
+                        </div>
+                        
+                        <div class="marbete-item">
+                            <div class="marbete-info">
+                                <h4>Vehículo Secundario</h4>
+                                <p>XYZ-5678 | Honda Civic</p>
+                                <span class="status expired">Vencido</span>
+                            </div>
+                            <button class="btn-primary">Renovar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="marbete-rules">
+                        <h3>Reglas de Marbetes</h3>
+                        <ul>
+                            <li>Debe estar visible en el parabrisas</li>
+                            <li>Válido por 1 año</li>
+                            <li>Multa por no recoger: Q25</li>
+                            <li>Multa por no usar carillera: Q50</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay QR Visitas -->
+    <div id="qr-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>QR Visitas</h2>
+                <button class="close-btn" onclick="closeOverlay('qr-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="qr-container">
+                    <div class="qr-generator">
+                        <h3>Generar QR de Visita</h3>
+                        <div class="qr-form">
+                            <div class="form-group">
+                                <label>Nombre del Visitante</label>
+                                <input type="text" placeholder="Ingrese nombre completo">
+                            </div>
+                            <div class="form-group">
+                                <label>Motivo de Visita</label>
+                                <select>
+                                    <option>Visita familiar</option>
+                                    <option>Servicio técnico</option>
+                                    <option>Entrega</option>
+                                    <option>Otro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Duración estimada</label>
+                                <select>
+                                    <option>1 hora</option>
+                                    <option>2 horas</option>
+                                    <option>4 horas</option>
+                                    <option>Todo el día</option>
+                                </select>
+                            </div>
+                            <button class="btn-primary">Generar QR</button>
+                        </div>
+                    </div>
+                    
+                    <div class="qr-history">
+                        <h3>QRs Generados Hoy</h3>
+                        <div class="qr-item">
+                            <div class="qr-info">
+                                <h4>Juan Pérez</h4>
+                                <p>Visita familiar - 14:30</p>
+                            </div>
+                            <span class="qr-status used">Usado</span>
+                        </div>
+                        <div class="qr-item">
+                            <div class="qr-info">
+                                <h4>María González</h4>
+                                <p>Servicio técnico - 16:00</p>
+                            </div>
+                            <span class="qr-status pending">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Peticiones -->
+    <div id="peticiones-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Peticiones</h2>
+                <button class="close-btn" onclick="closeOverlay('peticiones-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="petitions-container">
+                    <div class="new-petition">
+                        <h3>Nueva Petición</h3>
+                        <div class="petition-form">
+                            <div class="form-group">
+                                <label>Asunto</label>
+                                <input type="text" placeholder="Título de la petición">
+                            </div>
+                            <div class="form-group">
+                                <label>Categoría</label>
+                                <select>
+                                    <option>Mantenimiento</option>
+                                    <option>Seguridad</option>
+                                    <option>Limpieza</option>
+                                    <option>Ruido</option>
+                                    <option>Otro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Descripción</label>
+                                <textarea placeholder="Describa su petición en detalle..."></textarea>
+                            </div>
+                            <button class="btn-primary">Enviar Petición</button>
+                        </div>
+                    </div>
+                    
+                    <div class="petitions-history">
+                        <h3>Mis Peticiones</h3>
+                        <div class="petition-item">
+                            <div class="petition-info">
+                                <h4>Reparación de Luminaria</h4>
+                                <p>Foco fundido en pasillo principal</p>
+                                <small>Enviado: 10/01/2024</small>
+                            </div>
+                            <span class="petition-status processing">En Proceso</span>
+                        </div>
+                        
+                        <div class="petition-item">
+                            <div class="petition-info">
+                                <h4>Ruido Excesivo</h4>
+                                <p>Vecino con música alta en la noche</p>
+                                <small>Enviado: 08/01/2024</small>
+                            </div>
+                            <span class="petition-status resolved">Resuelto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Reservas -->
+    <div id="reservas-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Reservar Espacios</h2>
+                <button class="close-btn" onclick="closeOverlay('reservas-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="spaces-grid">
+                    <div class="space-item">
+                        <i class="fas fa-swimming-pool"></i>
+                        <h4>Piscina</h4>
+                        <p>Disponible</p>
+                        <button class="btn-small">Reservar</button>
+                    </div>
+                    <div class="space-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <h4>Gimnasio</h4>
+                        <p>Disponible</p>
+                        <button class="btn-small">Reservar</button>
+                    </div>
+                    <div class="space-item">
+                        <i class="fas fa-users"></i>
+                        <h4>Salón de Eventos</h4>
+                        <p>Ocupado</p>
+                        <button class="btn-small disabled">Reservar</button>
+                    </div>
+                    <div class="space-item">
+                        <i class="fas fa-car"></i>
+                        <h4>Estacionamiento</h4>
+                        <p>Disponible</p>
+                        <button class="btn-small">Reservar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Notificaciones -->
+    <div id="notificaciones-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Notificaciones</h2>
+                <button class="close-btn" onclick="closeOverlay('notificaciones-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="notifications-container">
+                    <div class="notification-item unread">
+                        <div class="notification-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Multa por Marbete</h4>
+                            <p>No se recogió el marbete del vehículo</p>
+                            <small>Hace 2 horas</small>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Reunión de Vecinos</h4>
+                            <p>Próxima reunión el 20 de febrero</p>
+                            <small>Hace 1 día</small>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Mantenimiento Programado</h4>
+                            <p>Limpieza de cisterna el 18 de febrero</p>
+                            <small>Hace 2 días</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Anuncios -->
+    <div id="anuncios-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Anuncios</h2>
+                <button class="close-btn" onclick="closeOverlay('anuncios-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="announcements-container">
+                    <div class="announcement-item">
+                        <div class="announcement-header">
+                            <h3>Mantenimiento de Elevador</h3>
+                            <span class="announcement-date">15/01/2024</span>
+                        </div>
+                        <div class="announcement-content">
+                            <p>Se realizará mantenimiento preventivo del elevador principal el día 20 de febrero de 8:00 a 12:00. Durante este período el elevador estará fuera de servicio.</p>
+                        </div>
+                        <div class="announcement-actions">
+                            <button class="btn-secondary">Descargar PDF</button>
+                        </div>
+                    </div>
+                    
+                    <div class="announcement-item">
+                        <div class="announcement-header">
+                            <h3>Nuevo Horario de Seguridad</h3>
+                            <span class="announcement-date">10/01/2024</span>
+                        </div>
+                        <div class="announcement-content">
+                            <p>A partir del 1 de febrero, el horario de seguridad será de 6:00 AM a 10:00 PM. Por favor, coordinar visitas dentro de este horario.</p>
+                        </div>
+                        <div class="announcement-actions">
+                            <button class="btn-secondary">Ver Imagen</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Multas -->
+    <div id="multas-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Multas</h2>
+                <button class="close-btn" onclick="closeOverlay('multas-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="fines-container">
+                    <div class="fine-item">
+                        <div class="fine-header">
+                            <h3>Multa por No Recoger Marbete</h3>
+                            <span class="fine-amount">Q25.00</span>
+                        </div>
+                        <div class="fine-details">
+                            <p><strong>Fecha:</strong> 12/01/2024</p>
+                            <p><strong>Motivo:</strong> Marbete no recogido del vehículo</p>
+                            <p><strong>Evidencia:</strong> Foto tomada por guardia de seguridad</p>
+                        </div>
+                        <div class="fine-actions">
+                            <button class="btn-primary">¿Necesita ayuda adicional?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlays de Chats -->
+    <div id="chat-guardia-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Chat con Guardia</h2>
+                <button class="close-btn" onclick="closeOverlay('chat-guardia-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="chat-container">
+                    <div class="chat-messages">
+                        <div class="message received">
+                            <p>Buenas tardes, ¿en qué puedo ayudarle?</p>
+                            <small>14:30</small>
+                        </div>
+                        <div class="message sent">
+                            <p>Hola, necesito generar un QR para una visita</p>
+                            <small>14:32</small>
+                        </div>
+                        <div class="message received">
+                            <p>Perfecto, puede generarlo desde la sección QR Visitas</p>
+                            <small>14:33</small>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Escriba su mensaje...">
+                        <button class="btn-primary">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-admin-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Chat con Administración</h2>
+                <button class="close-btn" onclick="closeOverlay('chat-admin-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="chat-container">
+                    <div class="chat-messages">
+                        <div class="message received">
+                            <p>Buenos días, ¿tiene alguna petición o reporte?</p>
+                            <small>09:15</small>
+                        </div>
+                        <div class="message sent">
+                            <p>Hola, reporto un foco fundido en el pasillo</p>
+                            <small>09:20</small>
+                        </div>
+                        <div class="message received">
+                            <p>Gracias por el reporte, lo atenderemos hoy</p>
+                            <small>09:22</small>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Escriba su mensaje...">
+                        <button class="btn-primary">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-grupal-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="overlay-header">
+                <h2>Chat Grupal</h2>
+                <button class="close-btn" onclick="closeOverlay('chat-grupal-overlay')">&times;</button>
+            </div>
+            <div class="overlay-body">
+                <div class="chat-container">
+                    <div class="chat-status-message">
+                        <i class="fas fa-lock"></i>
+                        <h3>Chat Cerrado</h3>
+                        <p>El chat grupal está cerrado por la administración</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para abrir overlays
+        function openOverlay(overlayId) {
+            document.getElementById(overlayId).style.display = 'flex';
+        }
+
+        // Función para cerrar overlays
+        function closeOverlay(overlayId) {
+            document.getElementById(overlayId).style.display = 'none';
+        }
+
+        // Funciones para el menú desplegable
+        function toggleMenu() {
+            const menu = document.getElementById('dropdownMenu');
+            menu.classList.toggle('show');
+        }
+
+        function closeMenu() {
+            const menu = document.getElementById('dropdownMenu');
+            menu.classList.remove('show');
+        }
+
+        // Agregar event listeners a los iconos
+        document.addEventListener('DOMContentLoaded', function() {
+            // Los overlays se abren directamente con onclick en los elementos HTML
+            // No necesitamos event listeners adicionales aquí
+        });
+
+        // Cerrar overlay al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('overlay')) {
+                e.target.style.display = 'none';
+            }
+            
+            // Cerrar menú desplegable al hacer clic fuera
+            if (!e.target.closest('.menu-container')) {
+                closeMenu();
+            }
+        });
+    </script>
+</body>
+</html>
